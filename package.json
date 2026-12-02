@@ -6,9 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "restart": "pm2 restart \"api.anycomp.com\" --update-env",
-    "start:prod": "node init && pm2 start ./dist/app/server.js --cwd /var/www/api.anycomp.com --name \"api.anycomp.com\" --no-autorestart --update-env",
-    "start:dev": "node init && ts-node-dev --respawn --transpile-only src/app/server.ts",
-    "build": "node init && tsc",
+    "start:prod": "pm2 start ./dist/app/server.js --cwd /var/www/api.anycomp.com --name \"api.anycomp.com\" --no-autorestart --update-env",
+    "start:dev": "ts-node-dev --respawn --transpile-only src/app/server.ts",
+    "build": "tsc",
     "lint": "npx eslint src --ignore-pattern .ts",
     "lint:fix": "npx eslint src --fix",
     "prettier": "prettier --ignore-path .gitignore --write \"./src/**/*.+(js|ts|json)\"",
